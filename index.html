@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JurisControl</title>
+<style>
+body{margin:0;font-family:Arial;background:#f4f6f9}
+.sidebar{width:220px;height:100vh;background:#0b1a2f;color:#fff;position:fixed;padding:20px}
+.sidebar h2{font-size:20px;margin-bottom:20px}
+.sidebar a{display:block;color:#cbd5e1;text-decoration:none;margin:10px 0}
+.main{margin-left:240px;padding:20px}
+.card{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.1);margin-bottom:20px}
+.flex{display:flex;gap:20px}
+button{background:#0b1a2f;color:#fff;border:none;padding:10px 15px;border-radius:6px;cursor:pointer}
+input{padding:8px;border:1px solid #ccc;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<h2>JurisControl</h2>
+<a href="#">Painel</a>
+<a href="#">Processos</a>
+<a href="#">Clientes</a>
+<a href="#">Agenda</a>
+</div>
+<div class="main">
+<h1>Painel</h1>
+<div class="flex">
+<div class="card">Processos: <b id="proc">0</b></div>
+<div class="card">Clientes: <b id="cli">0</b></div>
+</div>
+<div class="card">
+<h3>Novo Cliente</h3>
+<input id="nome" placeholder="Nome">
+<button onclick="addCliente()">Adicionar</button>
+<ul id="listaClientes"></ul>
+</div>
+<div class="card">
+<h3>Novo Processo</h3>
+<input id="processo" placeholder="Número">
+<button onclick="addProcesso()">Adicionar</button>
+<ul id="listaProcessos"></ul>
+</div>
+</div>
+<script>
+let clientes=[];
+let processos=[];
+function addCliente(){
+const nome=document.getElementById('nome').value;
+if(!nome)return;
+clientes.push(nome);
+document.getElementById('cli').innerText=clientes.length;
+renderClientes();
+}
+function renderClientes(){
+let html='';
+clientes.forEach(c=>html+=`<li>${c}</li>`);
+document.getElementById('listaClientes').innerHTML=html;
+}
+function addProcesso(){
+const p=document.getElementById('processo').value;
+if(!p)return;
+processos.push(p);
+document.getElementById('proc').innerText=processos.length;
+renderProcessos();
+}
+function renderProcessos(){
+let html='';
+processos.forEach(p=>html+=`<li>${p}</li>`);
+document.getElementById('listaProcessos').innerHTML=html;
+}
+</script>
+</body>
+</html>
